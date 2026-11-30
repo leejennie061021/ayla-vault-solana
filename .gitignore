@@ -1,0 +1,72 @@
+# Rust / Cargo
+target/
+
+# Node
+node_modules/
+yarn-error.log
+
+# Anchor
+.anchor/
+# Скомпилированный бинарник (большой, генерируется через anchor build)
+target/deploy/*.so
+
+# Ключи — НИКОГДА не коммитить!
+target/deploy/*-keypair.json
+**/*.keypair.json
+wallet.json
+id.json
+devnet-wallet.json
+
+# IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Frontend build and local validator
+dist/
+app/dist/
+app/node_modules/
+test-ledger/
+.env
+.env.local
+
+# Node / React
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# Rust / Anchor
+/target/*
+!/target/idl/
+**/test-ledger/
+
+# Private keys and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/*keypair*
+**/*secret*.json
+**/*private*.json
+**/id.json
+*.pem
+*.key
+
+# Local files and backups
+backup/
+app_backup_*/
+*.log
+*.zip
+.DS_Store
+.vscode/
+.idea/
+
+# Historical development backups
+**/*before*
+**/*backup*
+**/*.bak
+offline/

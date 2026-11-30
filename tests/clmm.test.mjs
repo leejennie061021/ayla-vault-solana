@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { initialClmm, demoCreatePool, demoSwap, demoOpenPosition, demoAccrueFees, demoCollectFees, demoClosePosition } from '../src/clmm-demo.js';
+const u = value => BigInt(Math.round(value * 1e6));
+const seeded = () => ({ reserve: u(10), history: [], clmm: initialClmm() });
+test('CLMM demo follows week 11 pool, week 12 swap, week 13 position lifecycle', () => {
+  let v = demoCreatePool(seeded());
+  assert.equal(v.clmm.poolCreated, true);
+  v = demoSwap(v, u(2));
+  assert.equal(v.reserve, u(8));
+  assert.equal(v.clmm.bReserve, u(1.994));
+  v = demoOpenPosition(v, u(2), u(1), .8, 1.2);
+  assert.equal(v.reserve, u(6));
+  assert.equal(v.clmm.position.amountA, u(2));
+  v = demoAccrueFees(v);
+  assert.equal(v.clmm.pendingFeeA, u(.012));
+  v = demoCollectFees(v);
+  assert.equal(v.clmm.claimedFeeB, u(.008));
+  v = demoClosePosition(v);
+  assert.equal(v.clmm.position, null);
+  assert.equal(v.reserve, u(8.012));
+  assert.equal(v.clmm.bReserve, u(2.002));
+  v = demoSwap(v, u(2), 'BtoA');
+  assert.equal(v.clmm.bReserve, u(.002));
+});
+test('invalid CLMM demo operations do not mutate state', () => {
+  const start = seeded();
+  assert.throws(() => demoSwap(start, u(2)), /Сначала создай/);
+  const v = demoCreatePool(start);
+  assert.throws(() => demoSwap(v, u(20)), /Недостаточно/);
+  assert.throws(() => demoOpenPosition(v, u(1), u(1), 1.2, .8), /корректный/);
+  assert.throws(() => demoOpenPosition(v, u(1), u(1), .8, 1.2), /Недостаточно/);
+  assert.equal(v.reserve, u(10));
+});

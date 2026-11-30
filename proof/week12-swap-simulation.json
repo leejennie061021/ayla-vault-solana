@@ -1,0 +1,44 @@
+{
+  "network": "devnet",
+  "mode": "simulation-only",
+  "pool": "AivggrWKWfWiatkts38JJyMxDZ8C7t7mHqGdbSUpmyY5",
+  "vault": "2fwHkVV1jbUGxDjLuujE1qVfzCLTexLmSELHEvugvEbK",
+  "amountInRaw": "100000",
+  "minOutRawOnlyForSimulation": "1",
+  "tick": 0,
+  "tickStart": 0,
+  "tickArray0": "6kXGBQzoXjKgiPUbHrj1CfkuuoZHfPPB9UXbjcxTihku",
+  "bitmap": "4DXrKo3SHcQyfuNKLBS3AVtcVgL7u7tdpYS8GAa1H5XA",
+  "resultSlot": 527643911,
+  "error": null,
+  "unitsConsumed": 71818,
+  "before": {
+    "a": "10000000",
+    "b": "0"
+  },
+  "simulatedAfter": {
+    "a": "9900000",
+    "b": "99739"
+  },
+  "receivedB": "99739",
+  "logs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program 2BwR6nNXmBkfuzEc87uuoh62Rv1dNi58Nw4inVjbX4Wc invoke [1]",
+    "Program log: Instruction: SwapFromVault",
+    "Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH invoke [2]",
+    "Program log: Instruction: SwapV2",
+    "Program data: QMbN6CYIceKQdrJNmJ9ntd0gUr5zHWUAldeB4cJfONgPcIu0j1b+2hjVJGdeJaGgbdt5O5oj0hwmqEx/R8IYbM7Hq7S+0YySg/EOWdSbd+LY4cUknZbvuR6MDjMoE59O+JsJ/I4s8gKTS+6PbsvvMwnNxIUq1mKbVAlOUy5dqC0XbCGd6dNvhZuFAQAAAAAAAAAAAAAAAACghgEAAAAAAAAAAAAAAAAAAH+wnuUBCwcAAQAAAAAAAADcAFM3AAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAA+gAAAAAAAAA=",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 1137655 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 1135283 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH consumed 41579 of 1174537 compute units",
+    "Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH success",
+    "Program log: Raydium swap_v2 via Vault PDA: in=100000, min_out=1, A_to_B=true",
+    "Program 2BwR6nNXmBkfuzEc87uuoh62Rv1dNi58Nw4inVjbX4Wc consumed 71668 of 1199850 compute units",
+    "Program 2BwR6nNXmBkfuzEc87uuoh62Rv1dNi58Nw4inVjbX4Wc success"
+  ]
+}

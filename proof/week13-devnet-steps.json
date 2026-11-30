@@ -1,0 +1,47 @@
+{
+  "network": "devnet",
+  "program": "2BwR6nNXmBkfuzEc87uuoh62Rv1dNi58Nw4inVjbX4Wc",
+  "pool": "AivggrWKWfWiatkts38JJyMxDZ8C7t7mHqGdbSUpmyY5",
+  "steps": [
+    {
+      "label": "initialize-guard",
+      "signature": "rnemap5cJ48tsqG8fpsP2di3mF7TgsYQn6GD1khFnSDEHSkjg2wuWYGs64D8nsg6DpaRN5ybh8a9bCcQtyMiX53",
+      "explorer": "https://explorer.solana.com/tx/rnemap5cJ48tsqG8fpsP2di3mF7TgsYQn6GD1khFnSDEHSkjg2wuWYGs64D8nsg6DpaRN5ybh8a9bCcQtyMiX53?cluster=devnet"
+    },
+    {
+      "label": "swap-to-tvb",
+      "signature": "Go6NsshmE5xoju2TmBR3V7DNJcD661sxWvFTJrmymbtxs5HozNmN5gj22thmA1ZNaceLY2uS9MWws7mjcdYofwQ",
+      "explorer": "https://explorer.solana.com/tx/Go6NsshmE5xoju2TmBR3V7DNJcD661sxWvFTJrmymbtxs5HozNmN5gj22thmA1ZNaceLY2uS9MWws7mjcdYofwQ?cluster=devnet"
+    },
+    {
+      "label": "open",
+      "signature": "3SVUEfsbLfCfqExnfKnNCgVWRJWy9dcGQtUdvo6MVNuAEzDPcJWsEBR6bioDczNC1365PaBHsgFmeSq2QLAHuLQi",
+      "explorer": "https://explorer.solana.com/tx/3SVUEfsbLfCfqExnfKnNCgVWRJWy9dcGQtUdvo6MVNuAEzDPcJWsEBR6bioDczNC1365PaBHsgFmeSq2QLAHuLQi?cluster=devnet"
+    },
+    {
+      "label": "collect",
+      "signature": "d8udSXhro9gKZWEiXpnfhozQczPuinGb3HgWjGe6DoSJWw5f1bzL1yAX9WaQjQk2WGbqzGgSu6cVeGMqt2cgx3q",
+      "explorer": "https://explorer.solana.com/tx/d8udSXhro9gKZWEiXpnfhozQczPuinGb3HgWjGe6DoSJWw5f1bzL1yAX9WaQjQk2WGbqzGgSu6cVeGMqt2cgx3q?cluster=devnet"
+    },
+    {
+      "label": "decrease",
+      "signature": "4KYeShFD6bxw9HxBw8xgAGbpr1YqBhVRUBxo27MBto6CYAB33vTxE3MmpigT4QYaAi2mKGMMEvJBJR2sjhmZz1p1",
+      "explorer": "https://explorer.solana.com/tx/4KYeShFD6bxw9HxBw8xgAGbpr1YqBhVRUBxo27MBto6CYAB33vTxE3MmpigT4QYaAi2mKGMMEvJBJR2sjhmZz1p1?cluster=devnet"
+    },
+    {
+      "label": "close",
+      "signature": "4YgtyWzx9Fj5zdKKaCkpT5qJSJRacZurtJqEQrULXCFygeXozjSL7whveG5jH5egRUvsv4KrFfJEyDPbV9xALgou",
+      "explorer": "https://explorer.solana.com/tx/4YgtyWzx9Fj5zdKKaCkpT5qJSJRacZurtJqEQrULXCFygeXozjSL7whveG5jH5egRUvsv4KrFfJEyDPbV9xALgou?cluster=devnet"
+    },
+    {
+      "label": "swap-back",
+      "signature": "5U9r22WXSMsYc9XKR4zJeqLM7gozPVYS5YMuPfiNw4QirTGpoT21H4mCwNyeKwjpwmY9NcPSvx3m8Ny1TzcHPxWo",
+      "explorer": "https://explorer.solana.com/tx/5U9r22WXSMsYc9XKR4zJeqLM7gozPVYS5YMuPfiNw4QirTGpoT21H4mCwNyeKwjpwmY9NcPSvx3m8Ny1TzcHPxWo?cluster=devnet"
+    },
+    {
+      "label": "sync",
+      "signature": "5HizGrpv5FAjop7mBJDoQ6hJZW7RhnDwfUrdZHjseKkKgQjoFbPiKTV7h91ty7d3nMhLqMqwRkrJK7YdwgTDA4Vc",
+      "explorer": "https://explorer.solana.com/tx/5HizGrpv5FAjop7mBJDoQ6hJZW7RhnDwfUrdZHjseKkKgQjoFbPiKTV7h91ty7d3nMhLqMqwRkrJK7YdwgTDA4Vc?cluster=devnet"
+    }
+  ]
+}

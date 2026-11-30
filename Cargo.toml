@@ -1,0 +1,9 @@
+[workspace]
+members = ["programs/simple_vault", "cli"]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

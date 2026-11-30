@@ -1,0 +1,44 @@
+{
+  "program": "2BwR6nNXmBkfuzEc87uuoh62Rv1dNi58Nw4inVjbX4Wc",
+  "pool": "AivggrWKWfWiatkts38JJyMxDZ8C7t7mHqGdbSUpmyY5",
+  "tokenA": "8KNgYgDPj7daWYgys7uz8neextzKamNV6ydPsh2NSWfm",
+  "tokenB": "7R6eC8XnDyoGemLg6WcHpEKfBdFoUzKJwrwrHM2CBh59",
+  "wallet": "97inEGwJC7sAbDnAgKNPyAQFdiboKpMBUgWLayRihH48",
+  "vaultState": "2fwHkVV1jbUGxDjLuujE1qVfzCLTexLmSELHEvugvEbK",
+  "vaultTokenA": "Auz5zfXErfm8szCfqY2vut5Vn7AwSMPvY459BfhFWZAL",
+  "vaultTokenB": "9t3bn5SjwTSNx77dhyot4ziHto6AeLAZCToBJNW6vbff",
+  "shareMint": "6a5nhzxZoQshrxF1ATNG4wZstfuJcT63VAqxcpMteedM",
+  "userCard": "BJgXEYKs4g2WKCCE7GqXjV5sHHNT2RSvycqufYo7hY2z",
+  "transactions": [
+    {
+      "label": "Initialize VaultState",
+      "signature": "5JXdQA4j53eJ1uUdHyDcrgjHzshBGEGDryjn4st8HLJxxB31QgLC6RipfokzzYXP2ydsvwpS6refKmZXPL3g6mMH",
+      "url": "https://explorer.solana.com/tx/5JXdQA4j53eJ1uUdHyDcrgjHzshBGEGDryjn4st8HLJxxB31QgLC6RipfokzzYXP2ydsvwpS6refKmZXPL3g6mMH?cluster=devnet"
+    },
+    {
+      "label": "Initialize Vault A Account",
+      "signature": "2NuUEjuCrkbT3oX8yjTP35scBqNe4gZDSuL7tdFmU22iLrNuiXXRTeT1YVPNyUxBuX3DmiXy5Tbx9AuwKGgmey7k",
+      "url": "https://explorer.solana.com/tx/2NuUEjuCrkbT3oX8yjTP35scBqNe4gZDSuL7tdFmU22iLrNuiXXRTeT1YVPNyUxBuX3DmiXy5Tbx9AuwKGgmey7k?cluster=devnet"
+    },
+    {
+      "label": "Initialize SHARE Mint",
+      "signature": "3D4XBha46UxPhQ9qg1EKLFsY6ewzj9LfqfuxHjrVfZBTAFspaxR2Pspk3hK4STE2dSYGLsu4xeN8bujX8P7rmzrw",
+      "url": "https://explorer.solana.com/tx/3D4XBha46UxPhQ9qg1EKLFsY6ewzj9LfqfuxHjrVfZBTAFspaxR2Pspk3hK4STE2dSYGLsu4xeN8bujX8P7rmzrw?cluster=devnet"
+    },
+    {
+      "label": "Create UserCard PDA",
+      "signature": "4vbZUUMB7yqLbg3jGaZoLFghTi5FEuTu1fZAEQowkwhJp5XLTVDGwbJ34q4dwk2x2LwFHjH7Eb5gs3RrocFzRXu",
+      "url": "https://explorer.solana.com/tx/4vbZUUMB7yqLbg3jGaZoLFghTi5FEuTu1fZAEQowkwhJp5XLTVDGwbJ34q4dwk2x2LwFHjH7Eb5gs3RrocFzRXu?cluster=devnet"
+    },
+    {
+      "label": "Add TVB account (Vault PDA authority)",
+      "signature": "r8CaQpKFKVTdW15s8N8RKWm6g57zSpUfZiNjcQ2zfhYDu8b6LTmDnhYs96szAbLdz8cDRVnqBrU5vjqwq4h9Ycb",
+      "url": "https://explorer.solana.com/tx/r8CaQpKFKVTdW15s8N8RKWm6g57zSpUfZiNjcQ2zfhYDu8b6LTmDnhYs96szAbLdz8cDRVnqBrU5vjqwq4h9Ycb?cluster=devnet"
+    },
+    {
+      "label": "Deposit 10 TVA → SHARE",
+      "signature": "65WHCjtMQhusWZJpkvhc4pHCPN18PT7z6buyStXnequEEwhivowkzbw6vGqChoJZT7oSZLdJqh7m8HqBYbq9CBZf",
+      "url": "https://explorer.solana.com/tx/65WHCjtMQhusWZJpkvhc4pHCPN18PT7z6buyStXnequEEwhivowkzbw6vGqChoJZT7oSZLdJqh7m8HqBYbq9CBZf?cluster=devnet"
+    }
+  ]
+}

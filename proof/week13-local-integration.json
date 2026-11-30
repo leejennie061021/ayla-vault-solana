@@ -1,0 +1,57 @@
+{
+  "network": "local-only",
+  "url": "http://127.0.0.1:18999",
+  "originalDevnetGenesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "localGenesis": "4W2L13wD6fubPtJ1Rg8LDv4SVp3a6F6d5Epziz7B3RqR",
+  "ops": [
+    {
+      "label": "1 Initialize PositionGuard",
+      "signature": "5egisEojCq3Uk1i9xk3aKq1JggmrVXqgbc3z6BH73WDvE3HJcnsJC4pVcpKM3GMax2erpaHSmBYvFf2Umx2YntGa",
+      "computeUnits": 19553
+    },
+    {
+      "label": "2 Swap 1.0 TVA to TVB",
+      "signature": "77ZaTZCRb8LaYUcPkF6PJZ1LK3u94x9djzHkQCQnKrotUqg2Wu96WZZHQckBMQiMQbhF3GzBJnwTFJAaKZ1iMSm",
+      "computeUnits": 85717
+    },
+    {
+      "label": "3 Open CLMM NFT owned by Vault",
+      "signature": "5atMwNjnM4LBpBPMxZcQWZkuNMG7W2ogTj6ixHHys5ZpHEWvfCnE5QTTiEDH2rjr2n724CJ12ikahySwvZx8gSEk",
+      "computeUnits": 196616
+    },
+    {
+      "label": "4 Collect CLMM fees",
+      "signature": "2wRqSmKhxKGYkP48awKvEAthb7KQWpoFf6eh6Kmrv2styZVMe8YnVTxFiAPy9zViKBvcmf48RH5bmeXfnWZXmrtR",
+      "computeUnits": 66550
+    },
+    {
+      "label": "5 Decrease all CLMM liquidity",
+      "signature": "jY4sNo1dVi6Bfjez9btgJNpmTLUj381CpJkJxJZBTayiuwAyZin9pDQAYgz5gCxMvsbycvh4mZmdt4cN2n2LRpS",
+      "computeUnits": 91375
+    },
+    {
+      "label": "6 Close CLMM position",
+      "signature": "5bQCnioqAQDjcPeY15Bi1Q59oNfEBpgdKDmCX5U3KgdLvpuzNWdguZLcUPwuw3EhwEJBzpWAeLuaRpwAc9G4Vhm3",
+      "computeUnits": 48855
+    },
+    {
+      "label": "7 Swap residual TVB to TVA",
+      "signature": "3o24AgpjmVBQ7qhVtDrWNkGHJqxGkn6QLGhqYQVscreVBWFWLYemwZQ2GSbvQCYVe96867EdDpkUCXjJDEufXzQ3",
+      "computeUnits": 92017
+    },
+    {
+      "label": "8 Sync vault",
+      "signature": "4sjr6i9PQPuftXP5ofWsHeV8DppHr5scgBnD3gGF3KCiYARfyDpwVnJN8AF8xYE1JMLnrX9d2iuYoNSYbQsVMv8X",
+      "computeUnits": 14575
+    },
+    {
+      "label": "FINAL VERIFIED",
+      "tvaRaw": "9994504",
+      "tvbRaw": "0",
+      "inMarket": false,
+      "guardActive": false,
+      "nftMint": "A4JxPU8GGKHP3Uz7oRMKcAwNvkWHbw2x7jAXqAio5kqy",
+      "position": "E7DRpKBVzEniDMfT6GsWJfB67yiqnWMg2oHodmAon2wF"
+    }
+  ]
+}

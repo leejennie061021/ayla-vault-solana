@@ -1,0 +1,10 @@
+{
+  "programId": "2BwR6nNXmBkfuzEc87uuoh62Rv1dNi58Nw4inVjbX4Wc",
+  "demoMint": "8KNgYgDPj7daWYgys7uz8neextzKamNV6ydPsh2NSWfm",
+  "tokenB": "7R6eC8XnDyoGemLg6WcHpEKfBdFoUzKJwrwrHM2CBh59",
+  "raydiumPool": "AivggrWKWfWiatkts38JJyMxDZ8C7t7mHqGdbSUpmyY5",
+  "vault": "2fwHkVV1jbUGxDjLuujE1qVfzCLTexLmSELHEvugvEbK",
+  "shareMint": "6a5nhzxZoQshrxF1ATNG4wZstfuJcT63VAqxcpMteedM",
+  "positionGuard": "HLUmXegSfWcBu1X2CK5wcB8wsNRBWdWUYKBE8utB6XM1",
+  "rpc": "https://api.devnet.solana.com"
+}

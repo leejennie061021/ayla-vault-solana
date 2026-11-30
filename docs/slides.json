@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Ayla Vault 08–14",
+    "subtitle": "Vault, PDA, SPL, CLMM и React",
+    "status": "Frontend demo; Raydium CPI pending"
+  },
+  {
+    "title": "Weeks 08–10",
+    "subtitle": "Vault + Member PDA, Deposit/SHARE, CPI Withdraw",
+    "status": "Code updated; deploy and test pending"
+  },
+  {
+    "title": "Week 11",
+    "subtitle": "Two SPL tokens + own Raydium Devnet CLMM pool",
+    "status": "Script prepared; pool TX not confirmed"
+  },
+  {
+    "title": "Weeks 12–13",
+    "subtitle": "Vault Swap → Open position → Fees → Close",
+    "status": "Simulated UI; on-chain CPI pending"
+  },
+  {
+    "title": "Week 14",
+    "subtitle": "React MVP in app/ with Day/Night themes",
+    "status": "Frontend source complete; npm build not confirmed"
+  }
+]
