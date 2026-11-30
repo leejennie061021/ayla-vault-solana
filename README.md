@@ -1,86 +1,107 @@
-# Ayla Vault — обязательное ТЗ Simple Vault, недели 8–14
+# Ayla Vault
 
-**Это единый учебный проект**, который постепенно развивается по неделям 8–14. Название Ayla Vault — только оформление, архитектура основана на Anchor Simple Vault. **Новая неделя 13 — CLMM-позиция (не платежи!)**.
+**Solana DeFi Vault · Anchor · Raydium CLMM · React · Phantom**
 
-## Начни отсюда — показ фронтенда без установки
+> University coursework project covering Weeks 8–14. The smart contract and web app run on **Solana Devnet** with test-only assets. Not audited or intended for Mainnet / real funds.
 
-1. Распакуй ZIP-архив (не запускай файлы внутри ZIP).
-2. Открой `Ayla_Vault/offline/NEW_TZ_8_14_DEMO.html` двойным нажатием в Chrome/Edge.
-3. Переключай дневную/ночную тему кнопкой наверху. Выполни сценарий ниже.
-4. Покажи преподавателю файлы React в `Ayla_Vault/app/src/main.jsx` и стили `app/src/solana-theme.css`.
+## Overview
 
-**Важно:** автономный HTML — симуляция UI, все операции имеют отметку `DEMO — NOT ON-CHAIN`. Здесь не используются реальные деньги или Solana-кошелёк.
+Ayla Vault is a tokenized SPL vault built with **Anchor 0.31.1**. Users deposit TVA and receive proportional **SHARE** tokens, then burn SHARE to redeem their portion of the reserve. The vault administrator can interact with a **Raydium concentrated-liquidity (CLMM) pool** through on-chain CPI instructions; a dedicated `PositionGuard` PDA prevents the vault from being synchronized while its CLMM position is open.
 
-## Старт React через VS Code (нужен Node.js 20+)
+**Week 14:** a React web app connects to Phantom or Solflare, reads live Devnet balances and PDA state, and signs deposit / withdrawal transactions. Administrative Raydium operations are run through the guarded Node.js scripts, **not** through the browser.
 
-В VS Code через `File → Open Folder` выбери **внутреннюю** папку `Ayla_Vault` — там должен находиться `package.json`. В её терминале:
+## Live Devnet configuration
 
-```powershell
+| Item | Address |
+| --- | --- |
+| Vault program | [`2BwR6nNX…VjbX4Wc`](https://explorer.solana.com/address/2BwR6nNXmBkfuzEc87uuoh62Rv1dNi58Nw4inVjbX4Wc?cluster=devnet) |
+| VaultState PDA | [`2fwHkVV1…ugvEbK`](https://explorer.solana.com/address/2fwHkVV1jbUGxDjLuujE1qVfzCLTexLmSELHEvugvEbK?cluster=devnet) |
+| Token A (TVA) mint | [`8KNgYgD…h2NSWfm`](https://explorer.solana.com/address/8KNgYgDPj7daWYgys7uz8neextzKamNV6ydPsh2NSWfm?cluster=devnet) |
+| Token B (TVB) mint | [`7R6eC8…B2CBh59`](https://explorer.solana.com/address/7R6eC8XnDyoGemLg6WcHpEKfBdFoUzKJwrwrHM2CBh59?cluster=devnet) |
+| SHARE mint | [`6a5nhzx…pMteedM`](https://explorer.solana.com/address/6a5nhzxZoQshrxF1ATNG4wZstfuJcT63VAqxcpMteedM?cluster=devnet) |
+| Raydium CLMM pool | [`AivggrW…SUpmyY5`](https://explorer.solana.com/address/AivggrWKWfWiatkts38JJyMxDZ8C7t7mHqGdbSUpmyY5?cluster=devnet) |
+| PositionGuard PDA | [`HLUmXeg…8utB6XM1`](https://explorer.solana.com/address/HLUmXegSfWcBu1X2CK5wcB8wsNRBWdWUYKBE8utB6XM1?cluster=devnet) |
+
+Public configuration for the app: [`app/public/config.json`](app/public/config.json). Always check that Phantom is set to **Devnet**.
+
+## Coursework milestones
+
+| Week | Feature | Evidence / status |
+| --- | --- | --- |
+| 08 | VaultState + UserCard PDAs | Local integration tests |
+| 09 | SPL deposit + proportional SHARE mint | Local tests and Week 14 browser demonstration |
+| 10 | SHARE burn + SPL withdrawal CPI | Local tests and Week 14 browser demonstration |
+| 11 | Own TVA/TVB tokens, Raydium CLMM pool and initial liquidity | Devnet pool and wallet-owned test position |
+| 12 | Raydium `swap_v2` CPI, min-output safeguards, `in_market`, `sync_vault` | [Confirmed atomic round trip](https://explorer.solana.com/tx/3ZurEkkkMYvYpBjdnVtBStYJ8Pvj9fGP6fJAVGJ8XYsj3KjuSMtyshDayKffsg5AhiUztXEb4r2wgHUXiRhR42id?cluster=devnet) |
+| 13 | Vault-PDA-owned CLMM NFT, collect fees, decrease liquidity, close position | Confirmed Devnet lifecycle below |
+| 14 | React Web MVP + Phantom wallet integration | Browser-tested deposit, SHARE mint, burn and withdrawal on Devnet |
+
+## Run the web app
+
+Requirements: **Node.js 20+**, npm, a modern browser and the Phantom or Solflare extension. On Windows, WSL Ubuntu with VS Code works well.
+
+```bash
+git clone https://github.com/leejennie061021/ayla-vault-solana.git
+cd ayla-vault-solana/app
 npm ci
+npm run test:week14
+npm run build
 npm run dev
 ```
 
-Открой ссылку из вывода Vite, обычно `http://localhost:5173/`. Не закрывай терминал, пока сайт открыт.
+Open the local Vite URL printed in the terminal (normally `http://localhost:5173/`). Select **Devnet** and connect your wallet. You can inspect the Vault without connecting a wallet; signing transactions requires a wallet with Devnet SOL and the relevant TVA/SHARE balances. Create your UserCard if one does not exist.
 
-По требованиям недели 14 React-сайт также дублируется в **`app/`**. Его можно запускать независимо из `Ayla_Vault/app` теми же командами. Исходники для предыдущего запуска лежат в корневой `src/`.
+**Deposit flow:** Connect wallet → Deposit → enter TVA amount → approve in Phantom → receive proportional SHARE. **Withdraw flow:** Select Withdraw → enter SHARE amount → approve in Phantom → burn SHARE and redeem the corresponding TVA. The share rate may change after strategy activity; a SHARE amount is not the same as a TVA amount.
 
-Если выходит «vite не является командой», значит `npm ci` ещё не завершился успешно **в текущей папке**, либо команда была выполнена из другой директории. Не запускай `npm audit fix --force` перед защитой.
+Browser test performed: deposit **0.1 TVA** produced **0.100054 SHARE**; redeeming **0.1 SHARE** returned **0.099945 TVA**. Values reflect the tested Vault state, not a guaranteed exchange rate.
 
-## Один сценарий для демонстрации недель 8–14
+## Devnet transaction evidence
 
-В `offline/NEW_TZ_8_14_DEMO.html`:
+### Week 12 — Raydium swaps through Vault PDA
 
-1. **08** → `Vault & PDA`: введи имя участника → «Создать демо-карточку».
-2. **09** → там же: Deposit **10** tKZT → получи **10 SHARE**.
-3. **10** → на этом этапе можешь вывести, например, **2 SHARE**, затем снова внести 2 для продолжения; или показать вывод перед обменом.
-4. **11** → `Swap · 12`: нажми «Создать демо-пул». В реальном Devnet нужен отдельный Raydium CLMM pool для двух созданных SPL Mint.
-5. **12** → там же сделай Swap **2** Token A → Token B. Это изменение *резервов Vault*, а не личного кошелька.
-6. **13** → `Positions · 13`: открой позицию **2 A + 1 B**, диапазон **0,8–1,2**; затем «Симулировать сделки», «Собрать комиссии», «Закрыть позицию».
-7. **14** → покажи, что полноценный React Web MVP находится в `app/`, с формами, кошельком, PDA-карточкой и депозитом/выводом.
+- [Atomic TVA → TVB → TVA + sync_vault transaction](https://explorer.solana.com/tx/3ZurEkkkMYvYpBjdnVtBStYJ8Pvj9fGP6fJAVGJ8XYsj3KjuSMtyshDayKffsg5AhiUztXEb4r2wgHUXiRhR42id?cluster=devnet)
+- Machine-readable record: [`proof/week12-atomic-roundtrip-tx.json`](proof/week12-atomic-roundtrip-tx.json)
 
-**Уточнение:** после swap 2 и позиции 2 A + 1 B текущего токена A для немедленного полного погашения SHARE 1:1 недостаточно. До реального управления ликвидностью нужна стратегия учёта стоимости (NAV), ликвидности и безопасности.
+### Week 13 — CLMM lifecycle managed by the Vault
 
-## Соответствие требованиям и честный статус
+| Step | Confirmed Devnet transaction |
+| --- | --- |
+| Initialize PositionGuard | [View transaction](https://explorer.solana.com/tx/rnemap5cJ48tsqG8fpsP2di3mF7TgsYQn6GD1khFnSDEHSkjg2wuWYGs64D8nsg6DpaRN5ybh8a9bCcQtyMiX53?cluster=devnet) |
+| Swap TVA → TVB | [View transaction](https://explorer.solana.com/tx/Go6NsshmE5xoju2TmBR3V7DNJcD661sxWvFTJrmymbtxs5HozNmN5gj22thmA1ZNaceLY2uS9MWws7mjcdYofwQ?cluster=devnet) |
+| Open Vault-owned CLMM position | [View transaction](https://explorer.solana.com/tx/3SVUEfsbLfCfqExnfKnNCgVWRJWy9dcGQtUdvo6MVNuAEzDPcJWsEBR6bioDczNC1365PaBHsgFmeSq2QLAHuLQi?cluster=devnet) |
+| Collect fees | [View transaction](https://explorer.solana.com/tx/d8udSXhro9gKZWEiXpnfhozQczPuinGb3HgWjGe6DoSJWw5f1bzL1yAX9WaQjQk2WGbqzGgSu6cVeGMqt2cgx3q?cluster=devnet) |
+| Remove liquidity | [View transaction](https://explorer.solana.com/tx/4KYeShFD6bxw9HxBw8xgAGbpr1YqBhVRUBxo27MBto6CYAB33vTxE3MmpigT4QYaAi2mKGMMEvJBJR2sjhmZz1p1?cluster=devnet) |
+| Close position NFT | [View transaction](https://explorer.solana.com/tx/4YgtyWzx9Fj5zdKKaCkpT5qJSJRacZurtJqEQrULXCFygeXozjSL7whveG5jH5egRUvsv4KrFfJEyDPbV9xALgou?cluster=devnet) |
+| Swap TVB → TVA | [View transaction](https://explorer.solana.com/tx/5U9r22WXSMsYc9XKR4zJeqLM7gozPVYS5YMuPfiNw4QirTGpoT21H4mCwNyeKwjpwmY9NcPSvx3m8Ny1TzcHPxWo?cluster=devnet) |
+| Sync vault | [View transaction](https://explorer.solana.com/tx/5HizGrpv5FAjop7mBJDoQ6hJZW7RhnDwfUrdZHjseKkKgQjoFbPiKTV7h91ty7d3nMhLqMqwRkrJK7YdwgTDA4Vc?cluster=devnet) |
 
-| Неделя | Что требует преподаватель | Что реализовано | Что ещё нужно для подтверждения в Devnet |
-|---|---|---|---|
-| 8 | Vault + личный PDA каждого пользователя | Anchor: `initialize_vault`, `register_member`, `MemberCard`; UI | собрать и развернуть обновлённый контракт |
-| 9 | Депозит и выпуск SHARE | Anchor: `deposit` и Token CPI `mint_to`; UI | повторно проверить после изменения PDA |
-| 10 | CPI withdraw + burn SHARE | Anchor: `withdraw`, CPI `burn`/`transfer_checked`; UI | транзакция после нового деплоя |
-| 11 | Свои токены + свой Raydium Devnet CLMM-пул | `scripts/raydium-pool.mjs`, UI | фактически выпустить пару и создать пул, сохранить tx |
-| 12 | Swap **токенов Vault** через Raydium | кнопки и JS **демо-симуляция** | **нет интегрированного и проверенного Raydium CPI** |
-| 13 | Vault CLMM-position, fees, close | интерактивный **демо-жизненный цикл**, reference CPI | **нет работающих on-chain CPI и подтверждённых position NFT / tx** |
-| 14 | Web MVP в `app/` | React/Vite приложение, дневная/ночная тема, формы | проверить `npm run build` у себя |
+Week 13 CLMM position NFT mint: `EkDQonuxXsMQwt7hiKCD2FxF3MPwkq1d5knNFDbPiRKw` (owned by the Vault PDA during the test, then closed). The restored Vault recorded **9.994504 TVA**, **0 TVB**, `in_market = false`, `PositionGuard.active = false` before the later browser deposit/withdraw tests.
 
-**Не говорить на защите, что все пункты реализованы в реальной сети.** Новое ТЗ отражено в коде и интерфейсе, однако реальное соответствие недель 11–13 пока не доказано.
+Full evidence files: [`proof/week13-devnet-steps.json`](proof/week13-devnet-steps.json), [`proof/week13-devnet-position.json`](proof/week13-devnet-position.json), and [`proof/week13-local-integration.json`](proof/week13-local-integration.json).
 
-## Структура
+## Project structure
 
-| Файл или папка | Содержание |
-|---|---|
-| `app/` | React/Vite Web MVP недели 14 (автономная копия) |
-| `src/` | тот же фронтенд в корне проекта, интерфейс стратегий и RPC |
-| `offline/NEW_TZ_8_14_DEMO.html` | автономный показ всех этапов без npm и кошелька |
-| `programs/simple_vault/src/lib.rs` | Anchor Rust vault, MemberCard, deposit/withdraw |
-| `playground/client.ts` | клиент для демонстрации в Playground; нужен новый деплой |
-| `scripts/raydium-pool.mjs` | скрипт создания своего CLMM Devnet pool (ещё не исполнен) |
-| `reference/raydium-cpi/` | старые заготовки Raydium, **не подключены** к текущему контракту |
-| `tests/clmm.test.mjs` | unit-тесты образовательной симуляции |
-| `docs/NEW_TZ_8_14.md` | подробный разбор требований, статусы и оставшиеся CPI работы |
-| `docs/COURSE.md` | сценарий выступления и последовательность недель |
-| `public/Ayla_Vault_Defense.pdf` | PDF-презентация для защиты по новому ТЗ |
-| `docs/WEEK13.md` | **архивный материал СТАРОГО ТЗ** по оплате USDC, не текущая неделя 13 |
-
-Для разработки контрактной части нужны Solana CLI, Rust, Anchor 0.31.1, Raydium CLMM CPI и настоящие Devnet-транзакции. **Сборка Anchor и фактическое создание пула не проводились в этой среде.**
-
-## Проверки
-
-```bash
-node --test tests/clmm.test.mjs
-npm test
-npm run build
+```text
+app/                        React web MVP (recommended UI entrypoint)
+  src/                      UI, blockchain reads / wallet transactions
+  public/config.json        Public Devnet addresses
+  tests/                    Frontend configuration tests
+programs/simple_vault/      Anchor Rust program
+target/idl/simple_vault.json  Generated instruction/account interface
+scripts/                    Raydium pool, swap, CLMM lifecycle and test helpers
+tests/                      Vault and SPL Token tests
+proof/                      Public testnet transaction evidence
+docs/                       Coursework notes (some archived material)
 ```
 
-`npm test` и `npm run build` требуют успешной установки зависимостей. `anchor build` отдельно требует Rust/Solana/Anchor. Ни один frontend-тест сам по себе не подтверждает операции в блокчейне.
+## Development and security notes
 
-Ссылки на документацию: [Solana](https://solana.com/docs) · [Anchor](https://www.anchor-lang.com/docs) · [Raydium](https://docs.raydium.io/).
+- The app's Raydium strategy section is **read-only**. Open/collect/decrease/close actions are exercised with the guarded WSL scripts and should not be repeated blindly on an existing position.
+- Vault `in_market` locks user operations during strategy activity. `PositionGuard` tracks the active CLMM NFT and blocks synchronization until a position is closed.
+- Do **not** commit wallet keypairs, seed phrases, environment secrets, compiled binaries, `node_modules`, or local backups. Public addresses and Devnet transaction signatures are safe to share.
+- Dependency audits still need attention before any production deployment. This is a **coursework Devnet project**, not a security-audited DeFi product.
+- The `offline/` preview is an old demo and is intentionally excluded from this repository. The current real web app lives in `app/`.
+
+---
+
+*Ayla Vault — Solana / Anchor / Raydium CLMM coursework, Weeks 8–14.*
